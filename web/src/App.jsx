@@ -267,7 +267,7 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-500 gap-2">
+      <div className="min-h-screen bg-emerald-50/40 flex items-center justify-center text-emerald-700 gap-2">
         <Loader2 className="w-5 h-5 animate-spin" />
         <span>กำลังตรวจสอบสิทธิ์การเข้าใช้งาน...</span>
       </div>
@@ -276,10 +276,10 @@ export default function App() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm w-full max-w-md p-8">
+      <div className="min-h-screen bg-emerald-50/40 flex items-center justify-center p-4">
+        <div className="bg-white border border-emerald-100 rounded-2xl shadow-sm w-full max-w-md p-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2.5 bg-indigo-600 text-white rounded-xl shadow-sm">
+            <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-sm">
               <Lock className="w-6 h-6" />
             </div>
             <div>
@@ -311,7 +311,7 @@ export default function App() {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder="69319010007@technicrayong.ac.th"
-                  className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
@@ -328,7 +328,7 @@ export default function App() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
@@ -336,7 +336,7 @@ export default function App() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer"
             >
               {loggingIn && <Loader2 className="w-4 h-4 animate-spin" />}
               เข้าสู่ระบบ
@@ -348,12 +348,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-emerald-50/40 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-indigo-600 text-white rounded-xl shadow-sm">
+            <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-sm">
               <Users className="w-6 h-6" />
             </div>
             <div>
@@ -372,7 +372,7 @@ export default function App() {
             </span>
             <button
               onClick={openCreateModal}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-xl shadow-sm transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               เพิ่มนักเรียน
@@ -396,7 +396,7 @@ export default function App() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ค้นหาด้วย ID, ชื่อนักเรียน หรือเบอร์โทร..."
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent shadow-xs"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent shadow-xs"
           />
         </div>
 
@@ -408,7 +408,7 @@ export default function App() {
         )}
 
         {/* Table */}
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white border border-emerald-100 rounded-2xl shadow-xs overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center py-16 text-slate-500 gap-2">
               <Loader2 className="w-5 h-5 animate-spin" />
@@ -422,7 +422,7 @@ export default function App() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  <tr className="bg-emerald-50/70 border-b border-emerald-100 text-xs font-semibold text-emerald-800 uppercase tracking-wider">
                     <th className="py-3.5 px-5">ID</th>
                     <th className="py-3.5 px-5">รูปภาพ</th>
                     <th className="py-3.5 px-5">รหัสนักเรียน (SID)</th>
@@ -466,7 +466,7 @@ export default function App() {
                       <td className="py-3.5 px-5 text-right space-x-2">
                         <button
                           onClick={() => openEditModal(student)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50 rounded-lg transition cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 rounded-lg transition cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           แก้ไข
@@ -527,7 +527,7 @@ export default function App() {
                     setFormData({ ...formData, sid: e.target.value.replace(/\D/g, "") })
                   }
                   placeholder="เช่น 69319010003"
-                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -543,7 +543,7 @@ export default function App() {
                     setFormData({ ...formData, sname: e.target.value })
                   }
                   placeholder="เช่น สมชาย ใจดี"
-                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -558,7 +558,7 @@ export default function App() {
                     setFormData({ ...formData, phone: e.target.value })
                   }
                   placeholder="เช่น 081-234-5678"
-                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -571,10 +571,10 @@ export default function App() {
                   accept="image/*"
                   disabled={uploadingImage}
                   onChange={handleImageChange}
-                  className="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer disabled:opacity-50"
+                  className="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer disabled:opacity-50"
                 />
                 {uploadingImage && (
-                  <p className="mt-2 text-xs text-indigo-600 flex items-center gap-1.5">
+                  <p className="mt-2 text-xs text-emerald-600 flex items-center gap-1.5">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     กำลังอัปโหลดรูปภาพ...
                   </p>
@@ -608,7 +608,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={saving || uploadingImage}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-medium rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-medium rounded-xl transition cursor-pointer"
                 >
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   {editingStudent ? "บันทึกการแก้ไข" : "เพิ่มข้อมูล"}
