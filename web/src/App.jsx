@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, X, Loader2, Users, Image as ImageIcon, Printer, LogOut, Lock, Mail } from "lucide-react";
-import { supabase } from "./supabaseClient";
+import { supabase, supabaseConfigError } from "./supabaseClient";
 
 async function compressImageToBlob(file, maxSizeKB = 800) {
   const maxBytes = maxSizeKB * 1024;
@@ -97,6 +97,11 @@ export default function App() {
   }
 
   useEffect(() => {
+    if (!supabase) {
+      setAuthLoading(false);
+      return;
+    }
+
     supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
       setSession(currentSession);
       setAuthLoading(false);
@@ -246,6 +251,19 @@ export default function App() {
       String(s.id).includes(q)
     );
   });
+
+  if (supabaseConfigError) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white border border-red-200 rounded-2xl shadow-sm max-w-md w-full p-6 text-center">
+          <h1 className="text-lg font-bold text-red-700 mb-2">
+            การตั้งค่า Supabase ยังไม่สมบูรณ์
+          </h1>
+          <p className="text-sm text-slate-600">{supabaseConfigError}</p>
+        </div>
+      </div>
+    );
+  }
 
   if (authLoading) {
     return (
