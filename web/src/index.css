@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@media print {
+  @page {
+    size: 85.6mm 53.98mm;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #print-card-area,
+  #print-card-area * {
+    visibility: visible;
+  }
+
+  #print-card-area {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 85.6mm;
+    height: 53.98mm;
+    margin: 0;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
